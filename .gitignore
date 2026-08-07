@@ -1,0 +1,28 @@
+# Secrets — must never be committed
+.env
+.env.local
+*.pem
+
+# Runtime artifacts
+audit.log.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Editors / OS / agent tooling
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

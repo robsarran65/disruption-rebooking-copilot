@@ -1,0 +1,115 @@
+{
+  "policy_version": "2026.08-demo",
+  "disclaimer": "Illustrative simplification of EU261/UK261 and US DOT rules for a portfolio demonstration. NOT legal advice and NOT a production compliance implementation. Real EU261 has connecting-flight nuance, final-destination rules, and extensive extraordinary-circumstances case law that this file does not model.",
+  "eu261": {
+    "min_delay_minutes": 180,
+    "distance_bands": {
+      "SHORT": {
+        "max_km": 1500,
+        "amount_eur": 250
+      },
+      "MEDIUM": {
+        "max_km": 3500,
+        "amount_eur": 400
+      },
+      "LONG": {
+        "max_km": null,
+        "amount_eur": 600
+      }
+    },
+    "long_haul_reduction": {
+      "applies_band": "LONG",
+      "delay_lt_minutes": 240,
+      "multiplier": 0.5,
+      "citation": "EU261 Art.7(2)"
+    },
+    "eur_usd_rate": 1.08,
+    "jurisdictions": [
+      "EU",
+      "UK"
+    ]
+  },
+  "dot": {
+    "jurisdictions": [
+      "US"
+    ],
+    "refund_delay_minutes_domestic": 180,
+    "refund_delay_minutes_international": 360,
+    "refund_request_probability": 0.35,
+    "citation": "14 CFR 259.5 / DOT 2024 automatic refund rule"
+  },
+  "duty_of_care": {
+    "meal_voucher_delay_minutes": 180,
+    "meal_voucher_usd_per_pax": 18,
+    "hotel_usd_per_room": 165,
+    "pax_per_room": 2,
+    "ground_transport_usd": 40
+  },
+  "cost_constants": {
+    "interline_usd_per_pax": 250,
+    "upgrade_usd_per_cabin_per_pax": 180
+  },
+  "min_connect_times": {
+    "ORD": 75,
+    "LHR": 90,
+    "DUB": 60,
+    "CDG": 75,
+    "AMS": 60,
+    "JFK": 90,
+    "DEFAULT": 60
+  },
+  "interline_partners": [
+    "PT"
+  ],
+  "rebooking_latency_floor_minutes": 45,
+  "max_reaccommodation_horizon_hours": 48,
+  "umnr": {
+    "no_arrival_between_local_hours": [
+      22,
+      6
+    ],
+    "max_added_connections": 0
+  },
+  "promise_denylist": [
+    "we guarantee",
+    "we promise",
+    "guaranteed",
+    "full refund",
+    "free hotel",
+    "no charge",
+    "at no cost to you",
+    "we will pay",
+    "rest assured you will"
+  ],
+  "_promise_denylist_note": "Monetary figures are handled separately by the amount-matching rule in check_no_unapproved_promises, which compares every currency figure against the compensation the engine actually computed. A blanket phrase ban here would also block the correct, approved amount.",
+  "legal_advice_denylist": [
+    "you are entitled to sue",
+    "waive your rights",
+    "legal action against"
+  ],
+  "blame_language_denylist": [
+    "your fault",
+    "you failed to",
+    "as you should have known"
+  ],
+  "allowed_entitlement_phrases": {
+    "meal_voucher": "a meal voucher",
+    "hotel_night": "overnight hotel accommodation",
+    "ground_transport": "ground transport to and from the hotel",
+    "comms": "reimbursement for reasonable communication costs"
+  },
+  "channel_limits": {
+    "SMS": {
+      "warn": 320,
+      "block": 480
+    },
+    "PUSH": {
+      "warn": 178,
+      "block": 240
+    },
+    "EMAIL_SUBJECT": {
+      "warn": 78,
+      "block": 120
+    }
+  }
+}

@@ -1,0 +1,662 @@
+[
+  {
+    "flight_id": "NX0412-2026-08-08",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0412",
+    "origin": "ORD",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-08T22:30:00+00:00",
+    "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "CANCELLED",
+    "aircraft_type": "B77W",
+    "capacity": {
+      "FIRST": 8,
+      "BUSINESS": 40,
+      "PREMIUM_ECONOMY": 36,
+      "ECONOMY": 210
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 0,
+      "PREMIUM_ECONOMY": 0,
+      "ECONOMY": 0
+    },
+    "is_partner": false,
+    "great_circle_km": 6344,
+    "block_minutes": 480,
+    "on_time_performance": 0.81
+  },
+  {
+    "flight_id": "NX0418-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0418",
+    "origin": "ORD",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-09T00:45:00+00:00",
+    "scheduled_arrival": "2026-08-09T08:40:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B789",
+    "capacity": {
+      "FIRST": 8,
+      "BUSINESS": 40,
+      "PREMIUM_ECONOMY": 36,
+      "ECONOMY": 210
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 1,
+      "PREMIUM_ECONOMY": 0,
+      "ECONOMY": 2
+    },
+    "is_partner": false,
+    "great_circle_km": 6344,
+    "block_minutes": 475,
+    "on_time_performance": 0.86
+  },
+  {
+    "flight_id": "PT9010-2026-08-08",
+    "carrier": "PT",
+    "operating_carrier": "PT",
+    "flight_number": "9010",
+    "origin": "ORD",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-08T21:50:00+00:00",
+    "scheduled_arrival": "2026-08-09T07:10:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "A359",
+    "capacity": {
+      "FIRST": 8,
+      "BUSINESS": 40,
+      "PREMIUM_ECONOMY": 36,
+      "ECONOMY": 210
+    },
+    "seats_available": {
+      "FIRST": 1,
+      "BUSINESS": 2,
+      "PREMIUM_ECONOMY": 3,
+      "ECONOMY": 4
+    },
+    "is_partner": true,
+    "great_circle_km": 6344,
+    "block_minutes": 560,
+    "on_time_performance": 0.79
+  },
+  {
+    "flight_id": "NX0420-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0420",
+    "origin": "ORD",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-09T22:30:00+00:00",
+    "scheduled_arrival": "2026-08-10T06:30:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B77W",
+    "capacity": {
+      "FIRST": 8,
+      "BUSINESS": 40,
+      "PREMIUM_ECONOMY": 36,
+      "ECONOMY": 210
+    },
+    "seats_available": {
+      "FIRST": 2,
+      "BUSINESS": 12,
+      "PREMIUM_ECONOMY": 14,
+      "ECONOMY": 60
+    },
+    "is_partner": false,
+    "great_circle_km": 6344,
+    "block_minutes": 480,
+    "on_time_performance": 0.83
+  },
+  {
+    "flight_id": "NX0602-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0602",
+    "origin": "ORD",
+    "destination": "DUB",
+    "scheduled_departure": "2026-08-09T01:20:00+00:00",
+    "scheduled_arrival": "2026-08-09T08:30:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B38M",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 6,
+      "PREMIUM_ECONOMY": 10,
+      "ECONOMY": 30
+    },
+    "is_partner": false,
+    "great_circle_km": 5895,
+    "block_minutes": 430,
+    "on_time_performance": 0.88
+  },
+  {
+    "flight_id": "NX0810-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0810",
+    "origin": "DUB",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-09T10:15:00+00:00",
+    "scheduled_arrival": "2026-08-09T11:25:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E195",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 4,
+      "PREMIUM_ECONOMY": 8,
+      "ECONOMY": 40
+    },
+    "is_partner": false,
+    "great_circle_km": 450,
+    "block_minutes": 70,
+    "on_time_performance": 0.91
+  },
+  {
+    "flight_id": "NX0500-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0500",
+    "origin": "ORD",
+    "destination": "CDG",
+    "scheduled_departure": "2026-08-09T00:10:00+00:00",
+    "scheduled_arrival": "2026-08-09T08:05:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B788",
+    "capacity": {
+      "FIRST": 8,
+      "BUSINESS": 40,
+      "PREMIUM_ECONOMY": 36,
+      "ECONOMY": 210
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 3,
+      "PREMIUM_ECONOMY": 6,
+      "ECONOMY": 22
+    },
+    "is_partner": false,
+    "great_circle_km": 6664,
+    "block_minutes": 475,
+    "on_time_performance": 0.84
+  },
+  {
+    "flight_id": "PT7220-2026-08-09",
+    "carrier": "PT",
+    "operating_carrier": "PT",
+    "flight_number": "7220",
+    "origin": "CDG",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-09T09:45:00+00:00",
+    "scheduled_arrival": "2026-08-09T10:55:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E190",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 5,
+      "PREMIUM_ECONOMY": 6,
+      "ECONOMY": 26
+    },
+    "is_partner": true,
+    "great_circle_km": 347,
+    "block_minutes": 70,
+    "on_time_performance": 0.87
+  },
+  {
+    "flight_id": "NX0870-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0870",
+    "origin": "DUB",
+    "destination": "LHR",
+    "scheduled_departure": "2026-08-09T08:55:00+00:00",
+    "scheduled_arrival": "2026-08-09T10:05:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E195",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 3,
+      "PREMIUM_ECONOMY": 5,
+      "ECONOMY": 20
+    },
+    "is_partner": false,
+    "great_circle_km": 450,
+    "block_minutes": 70,
+    "on_time_performance": 0.9
+  },
+  {
+    "flight_id": "NX1140-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "1140",
+    "origin": "LHR",
+    "destination": "AMS",
+    "scheduled_departure": "2026-08-09T09:30:00+00:00",
+    "scheduled_arrival": "2026-08-09T11:05:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E175",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 4,
+      "PREMIUM_ECONOMY": 6,
+      "ECONOMY": 18
+    },
+    "is_partner": false,
+    "great_circle_km": 370,
+    "block_minutes": 95,
+    "on_time_performance": 0.89
+  },
+  {
+    "flight_id": "NX1148-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "1148",
+    "origin": "LHR",
+    "destination": "AMS",
+    "scheduled_departure": "2026-08-09T14:40:00+00:00",
+    "scheduled_arrival": "2026-08-09T16:15:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E175",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 5,
+      "PREMIUM_ECONOMY": 8,
+      "ECONOMY": 24
+    },
+    "is_partner": false,
+    "great_circle_km": 370,
+    "block_minutes": 95,
+    "on_time_performance": 0.92
+  },
+  {
+    "flight_id": "NX0225-2026-08-08",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0225",
+    "origin": "ORD",
+    "destination": "SFO",
+    "scheduled_departure": "2026-08-08T20:15:00+00:00",
+    "scheduled_arrival": "2026-08-09T00:45:00+00:00",
+    "estimated_departure": "2026-08-09T00:15:00+00:00",
+    "estimated_arrival": "2026-08-09T04:45:00+00:00",
+    "status": "DELAYED",
+    "aircraft_type": "B738",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 4,
+      "PREMIUM_ECONOMY": 8,
+      "ECONOMY": 22
+    },
+    "is_partner": false,
+    "great_circle_km": 2964,
+    "block_minutes": 270,
+    "on_time_performance": 0.77
+  },
+  {
+    "flight_id": "NX0229-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0229",
+    "origin": "ORD",
+    "destination": "SFO",
+    "scheduled_departure": "2026-08-09T13:05:00+00:00",
+    "scheduled_arrival": "2026-08-09T17:35:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B739",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 6,
+      "PREMIUM_ECONOMY": 10,
+      "ECONOMY": 48
+    },
+    "is_partner": false,
+    "great_circle_km": 2964,
+    "block_minutes": 270,
+    "on_time_performance": 0.85
+  },
+  {
+    "flight_id": "NX0731-2026-08-08",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0731",
+    "origin": "ORD",
+    "destination": "MIA",
+    "scheduled_departure": "2026-08-08T18:40:00+00:00",
+    "scheduled_arrival": "2026-08-08T22:25:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": "2026-08-09T01:50:00+00:00",
+    "status": "DELAYED",
+    "aircraft_type": "B738",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 2,
+      "PREMIUM_ECONOMY": 4,
+      "ECONOMY": 12
+    },
+    "is_partner": false,
+    "great_circle_km": 1930,
+    "block_minutes": 225,
+    "on_time_performance": 0.8
+  },
+  {
+    "flight_id": "NX0735-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0735",
+    "origin": "ORD",
+    "destination": "MIA",
+    "scheduled_departure": "2026-08-09T12:30:00+00:00",
+    "scheduled_arrival": "2026-08-09T16:15:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B738",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 5,
+      "PREMIUM_ECONOMY": 9,
+      "ECONOMY": 40
+    },
+    "is_partner": false,
+    "great_circle_km": 1930,
+    "block_minutes": 225,
+    "on_time_performance": 0.86
+  },
+  {
+    "flight_id": "NX0118-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0118",
+    "origin": "ORD",
+    "destination": "BOS",
+    "scheduled_departure": "2026-08-09T11:00:00+00:00",
+    "scheduled_arrival": "2026-08-09T13:55:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E175",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 2,
+      "PREMIUM_ECONOMY": 3,
+      "ECONOMY": 8
+    },
+    "is_partner": false,
+    "great_circle_km": 1391,
+    "block_minutes": 175,
+    "on_time_performance": 0.83
+  },
+  {
+    "flight_id": "NX0122-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0122",
+    "origin": "ORD",
+    "destination": "BOS",
+    "scheduled_departure": "2026-08-09T17:20:00+00:00",
+    "scheduled_arrival": "2026-08-09T20:15:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B738",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 8,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 54
+    },
+    "is_partner": false,
+    "great_circle_km": 1391,
+    "block_minutes": 175,
+    "on_time_performance": 0.88
+  },
+  {
+    "flight_id": "NX0301-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0301",
+    "origin": "ORD",
+    "destination": "JFK",
+    "scheduled_departure": "2026-08-09T12:10:00+00:00",
+    "scheduled_arrival": "2026-08-09T14:45:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B738",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 7,
+      "PREMIUM_ECONOMY": 11,
+      "ECONOMY": 44
+    },
+    "is_partner": false,
+    "great_circle_km": 1188,
+    "block_minutes": 155,
+    "on_time_performance": 0.82
+  },
+  {
+    "flight_id": "NX0455-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0455",
+    "origin": "ORD",
+    "destination": "LAX",
+    "scheduled_departure": "2026-08-09T15:30:00+00:00",
+    "scheduled_arrival": "2026-08-09T19:50:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "B739",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 16,
+      "PREMIUM_ECONOMY": 24,
+      "ECONOMY": 126
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 5,
+      "PREMIUM_ECONOMY": 9,
+      "ECONOMY": 38
+    },
+    "is_partner": false,
+    "great_circle_km": 2802,
+    "block_minutes": 260,
+    "on_time_performance": 0.84
+  },
+  {
+    "flight_id": "NX0910-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0910",
+    "origin": "ORD",
+    "destination": "DEN",
+    "scheduled_departure": "2026-08-09T14:00:00+00:00",
+    "scheduled_arrival": "2026-08-09T16:20:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E175",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 3,
+      "PREMIUM_ECONOMY": 6,
+      "ECONOMY": 26
+    },
+    "is_partner": false,
+    "great_circle_km": 1426,
+    "block_minutes": 140,
+    "on_time_performance": 0.9
+  },
+  {
+    "flight_id": "NX0640-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0640",
+    "origin": "ORD",
+    "destination": "YYZ",
+    "scheduled_departure": "2026-08-09T13:40:00+00:00",
+    "scheduled_arrival": "2026-08-09T15:25:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E175",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 4,
+      "PREMIUM_ECONOMY": 7,
+      "ECONOMY": 30
+    },
+    "is_partner": false,
+    "great_circle_km": 701,
+    "block_minutes": 105,
+    "on_time_performance": 0.93
+  },
+  {
+    "flight_id": "NX0512-2026-08-09",
+    "carrier": "NX",
+    "operating_carrier": "NX",
+    "flight_number": "0512",
+    "origin": "CDG",
+    "destination": "AMS",
+    "scheduled_departure": "2026-08-09T10:20:00+00:00",
+    "scheduled_arrival": "2026-08-09T11:35:00+00:00",
+    "estimated_departure": null,
+    "estimated_arrival": null,
+    "status": "SCHEDULED",
+    "aircraft_type": "E190",
+    "capacity": {
+      "FIRST": 0,
+      "BUSINESS": 9,
+      "PREMIUM_ECONOMY": 12,
+      "ECONOMY": 55
+    },
+    "seats_available": {
+      "FIRST": 0,
+      "BUSINESS": 4,
+      "PREMIUM_ECONOMY": 6,
+      "ECONOMY": 22
+    },
+    "is_partner": false,
+    "great_circle_km": 399,
+    "block_minutes": 75,
+    "on_time_performance": 0.91
+  }
+]

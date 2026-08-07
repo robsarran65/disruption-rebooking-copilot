@@ -1,0 +1,488 @@
+[
+  {
+    "booking_id": "BKG-0001",
+    "record_locator": "K7X2QM",
+    "passenger_ids": [
+      "PAX-0001"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0001-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "BUSINESS",
+        "seat": "2A",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "BUSINESS",
+    "fare_brand": "FLEX",
+    "fare_paid_usd": 6420.0,
+    "checked_bags": 2,
+    "ancillaries": [
+      "LOUNGE",
+      "SEAT:2A"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "EU"
+  },
+  {
+    "booking_id": "BKG-0002",
+    "record_locator": "M4RT8L",
+    "passenger_ids": [
+      "PAX-0002"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0002-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "31C",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "SEMI_FLEX",
+    "fare_paid_usd": 890.0,
+    "checked_bags": 1,
+    "ancillaries": [
+      "UMNR_SERVICE"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "UK"
+  },
+  {
+    "booking_id": "BKG-0003",
+    "record_locator": "P9WZ3D",
+    "passenger_ids": [
+      "PAX-0003",
+      "PAX-0004",
+      "PAX-0005",
+      "PAX-0006"
+    ],
+    "party_size": 4,
+    "segments": [
+      {
+        "segment_id": "BKG-0003-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "44A",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "RESTRICTED",
+    "fare_paid_usd": 3240.0,
+    "checked_bags": 4,
+    "ancillaries": [
+      "BAG:4",
+      "BASSINET"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "EU"
+  },
+  {
+    "booking_id": "BKG-0004",
+    "record_locator": "T2HN6V",
+    "passenger_ids": [
+      "PAX-0007"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0004-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "PREMIUM_ECONOMY",
+        "seat": "18D",
+        "sequence": 1,
+        "connection_minutes_to_next": 180,
+        "min_connect_time_minutes": 90
+      },
+      {
+        "segment_id": "BKG-0004-S2",
+        "flight_id": "NX1140-2026-08-09",
+        "origin": "LHR",
+        "destination": "AMS",
+        "scheduled_departure": "2026-08-09T09:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T11:05:00+00:00",
+        "cabin": "PREMIUM_ECONOMY",
+        "seat": "7C",
+        "sequence": 2,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_brand": "FLEX",
+    "fare_paid_usd": 2870.0,
+    "checked_bags": 2,
+    "ancillaries": [
+      "WCHC_ASSIST"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0005",
+    "record_locator": "R5KJ1B",
+    "passenger_ids": [
+      "PAX-0008",
+      "PAX-0009"
+    ],
+    "party_size": 2,
+    "segments": [
+      {
+        "segment_id": "BKG-0005-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "27E",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "SEMI_FLEX",
+    "fare_paid_usd": 1760.0,
+    "checked_bags": 2,
+    "ancillaries": [],
+    "booking_channel": "CORPORATE",
+    "corporate_account": "MERIDIAN-CONSULTING",
+    "jurisdiction": "UK"
+  },
+  {
+    "booking_id": "BKG-0006",
+    "record_locator": "W8QD4Y",
+    "passenger_ids": [
+      "PAX-0010"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0006-S1",
+        "flight_id": "NX0412-2026-08-08",
+        "origin": "ORD",
+        "destination": "LHR",
+        "scheduled_departure": "2026-08-08T22:30:00+00:00",
+        "scheduled_arrival": "2026-08-09T06:30:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "52B",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "BASIC",
+    "fare_paid_usd": 615.0,
+    "checked_bags": 0,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0007",
+    "record_locator": "L3MC7T",
+    "passenger_ids": [
+      "PAX-0011"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0007-S1",
+        "flight_id": "NX0225-2026-08-08",
+        "origin": "ORD",
+        "destination": "SFO",
+        "scheduled_departure": "2026-08-08T20:15:00+00:00",
+        "scheduled_arrival": "2026-08-09T00:45:00+00:00",
+        "cabin": "BUSINESS",
+        "seat": "3F",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "BUSINESS",
+    "fare_brand": "FLEX",
+    "fare_paid_usd": 1480.0,
+    "checked_bags": 1,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0008",
+    "record_locator": "N6VB2S",
+    "passenger_ids": [
+      "PAX-0012",
+      "PAX-0013"
+    ],
+    "party_size": 2,
+    "segments": [
+      {
+        "segment_id": "BKG-0008-S1",
+        "flight_id": "NX0225-2026-08-08",
+        "origin": "ORD",
+        "destination": "SFO",
+        "scheduled_departure": "2026-08-08T20:15:00+00:00",
+        "scheduled_arrival": "2026-08-09T00:45:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "19A",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "RESTRICTED",
+    "fare_paid_usd": 720.0,
+    "checked_bags": 2,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0009",
+    "record_locator": "H1ZP9G",
+    "passenger_ids": [
+      "PAX-0014"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0009-S1",
+        "flight_id": "NX0731-2026-08-08",
+        "origin": "ORD",
+        "destination": "MIA",
+        "scheduled_departure": "2026-08-08T18:40:00+00:00",
+        "scheduled_arrival": "2026-08-08T22:25:00+00:00",
+        "cabin": "PREMIUM_ECONOMY",
+        "seat": "8C",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "PREMIUM_ECONOMY",
+    "fare_brand": "FLEX",
+    "fare_paid_usd": 940.0,
+    "checked_bags": 1,
+    "ancillaries": [
+      "WCHR_ASSIST"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0010",
+    "record_locator": "C4YR5X",
+    "passenger_ids": [
+      "PAX-0015",
+      "PAX-0016"
+    ],
+    "party_size": 2,
+    "segments": [
+      {
+        "segment_id": "BKG-0010-S1",
+        "flight_id": "NX0731-2026-08-08",
+        "origin": "ORD",
+        "destination": "MIA",
+        "scheduled_departure": "2026-08-08T18:40:00+00:00",
+        "scheduled_arrival": "2026-08-08T22:25:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "22D",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "SEMI_FLEX",
+    "fare_paid_usd": 610.0,
+    "checked_bags": 1,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0011",
+    "record_locator": "V7TG3N",
+    "passenger_ids": [
+      "PAX-0017"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0011-S1",
+        "flight_id": "NX0118-2026-08-09",
+        "origin": "ORD",
+        "destination": "BOS",
+        "scheduled_departure": "2026-08-09T11:00:00+00:00",
+        "scheduled_arrival": "2026-08-09T13:55:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "11A",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "BASIC",
+    "fare_paid_usd": 245.0,
+    "checked_bags": 0,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0012",
+    "record_locator": "B2LD8K",
+    "passenger_ids": [
+      "PAX-0018"
+    ],
+    "party_size": 1,
+    "segments": [
+      {
+        "segment_id": "BKG-0012-S1",
+        "flight_id": "NX0118-2026-08-09",
+        "origin": "ORD",
+        "destination": "BOS",
+        "scheduled_departure": "2026-08-09T11:00:00+00:00",
+        "scheduled_arrival": "2026-08-09T13:55:00+00:00",
+        "cabin": "BUSINESS",
+        "seat": "1A",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "BUSINESS",
+    "fare_brand": "FLEX",
+    "fare_paid_usd": 1120.0,
+    "checked_bags": 2,
+    "ancillaries": [
+      "LOUNGE"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0013",
+    "record_locator": "F9SW6J",
+    "passenger_ids": [
+      "PAX-0019",
+      "PAX-0020",
+      "PAX-0021"
+    ],
+    "party_size": 3,
+    "segments": [
+      {
+        "segment_id": "BKG-0013-S1",
+        "flight_id": "NX0118-2026-08-09",
+        "origin": "ORD",
+        "destination": "BOS",
+        "scheduled_departure": "2026-08-09T11:00:00+00:00",
+        "scheduled_arrival": "2026-08-09T13:55:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "14B",
+        "sequence": 1,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "RESTRICTED",
+    "fare_paid_usd": 735.0,
+    "checked_bags": 3,
+    "ancillaries": [
+      "SERVICE_ANIMAL"
+    ],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "US"
+  },
+  {
+    "booking_id": "BKG-0014",
+    "record_locator": "G5XH2M",
+    "passenger_ids": [
+      "PAX-0022",
+      "PAX-0023",
+      "PAX-0024"
+    ],
+    "party_size": 3,
+    "segments": [
+      {
+        "segment_id": "BKG-0014-S1",
+        "flight_id": "NX0500-2026-08-09",
+        "origin": "ORD",
+        "destination": "CDG",
+        "scheduled_departure": "2026-08-09T00:10:00+00:00",
+        "scheduled_arrival": "2026-08-09T08:05:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "33A",
+        "sequence": 1,
+        "connection_minutes_to_next": 100,
+        "min_connect_time_minutes": 75
+      },
+      {
+        "segment_id": "BKG-0014-S2",
+        "flight_id": "NX0512-2026-08-09",
+        "origin": "CDG",
+        "destination": "AMS",
+        "scheduled_departure": "2026-08-09T10:20:00+00:00",
+        "scheduled_arrival": "2026-08-09T11:35:00+00:00",
+        "cabin": "ECONOMY",
+        "seat": "9C",
+        "sequence": 2,
+        "connection_minutes_to_next": null,
+        "min_connect_time_minutes": null
+      }
+    ],
+    "cabin": "ECONOMY",
+    "fare_brand": "SEMI_FLEX",
+    "fare_paid_usd": 2190.0,
+    "checked_bags": 3,
+    "ancillaries": [],
+    "booking_channel": "DIRECT",
+    "corporate_account": null,
+    "jurisdiction": "EU"
+  }
+]

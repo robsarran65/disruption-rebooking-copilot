@@ -1,0 +1,110 @@
+[
+  {
+    "code": "ORD",
+    "name": "Chicago O'Hare International",
+    "city": "Chicago",
+    "country": "US",
+    "tz": "America/Chicago",
+    "lat": 41.9786,
+    "lon": -87.9048
+  },
+  {
+    "code": "LHR",
+    "name": "London Heathrow",
+    "city": "London",
+    "country": "GB",
+    "tz": "Europe/London",
+    "lat": 51.47,
+    "lon": -0.4543
+  },
+  {
+    "code": "DUB",
+    "name": "Dublin",
+    "city": "Dublin",
+    "country": "IE",
+    "tz": "Europe/Dublin",
+    "lat": 53.4213,
+    "lon": -6.2701
+  },
+  {
+    "code": "CDG",
+    "name": "Paris Charles de Gaulle",
+    "city": "Paris",
+    "country": "FR",
+    "tz": "Europe/Paris",
+    "lat": 49.0097,
+    "lon": 2.5479
+  },
+  {
+    "code": "AMS",
+    "name": "Amsterdam Schiphol",
+    "city": "Amsterdam",
+    "country": "NL",
+    "tz": "Europe/Amsterdam",
+    "lat": 52.3105,
+    "lon": 4.7683
+  },
+  {
+    "code": "JFK",
+    "name": "New York John F. Kennedy",
+    "city": "New York",
+    "country": "US",
+    "tz": "America/New_York",
+    "lat": 40.6413,
+    "lon": -73.7781
+  },
+  {
+    "code": "BOS",
+    "name": "Boston Logan",
+    "city": "Boston",
+    "country": "US",
+    "tz": "America/New_York",
+    "lat": 42.3656,
+    "lon": -71.0096
+  },
+  {
+    "code": "SFO",
+    "name": "San Francisco International",
+    "city": "San Francisco",
+    "country": "US",
+    "tz": "America/Los_Angeles",
+    "lat": 37.6213,
+    "lon": -122.379
+  },
+  {
+    "code": "LAX",
+    "name": "Los Angeles International",
+    "city": "Los Angeles",
+    "country": "US",
+    "tz": "America/Los_Angeles",
+    "lat": 33.9416,
+    "lon": -118.4085
+  },
+  {
+    "code": "DEN",
+    "name": "Denver International",
+    "city": "Denver",
+    "country": "US",
+    "tz": "America/Denver",
+    "lat": 39.8561,
+    "lon": -104.6737
+  },
+  {
+    "code": "MIA",
+    "name": "Miami International",
+    "city": "Miami",
+    "country": "US",
+    "tz": "America/New_York",
+    "lat": 25.7959,
+    "lon": -80.287
+  },
+  {
+    "code": "YYZ",
+    "name": "Toronto Pearson",
+    "city": "Toronto",
+    "country": "CA",
+    "tz": "America/Toronto",
+    "lat": 43.6777,
+    "lon": -79.6248
+  }
+]

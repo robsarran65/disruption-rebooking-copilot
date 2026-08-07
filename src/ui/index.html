@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disruption &amp; Rebooking Copilot &middot; Northstar Air IROPS</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#9992;</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">NX</span>
+    <div>
+      <h1>Disruption &amp; Rebooking Copilot</h1>
+      <p class="sub">Northstar Air &middot; irregular operations recovery</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="provider-badge" class="badge badge-muted">checking&hellip;</span>
+    <span id="policy-badge" class="badge badge-muted">policy &mdash;</span>
+    <button id="btn-reset" class="btn btn-ghost" title="Reload seed data and drop generated plans">Reset demo</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ---------------------------------------------------------- scenario -->
+  <section class="panel" id="panel-scenario">
+    <div class="panel-head">
+      <h2><span class="step">1</span> Disruption</h2>
+    </div>
+    <div class="panel-body">
+      <label class="field">
+        <span>Scenario</span>
+        <select id="disruption-select"></select>
+      </label>
+      <div id="disruption-detail" class="detail"></div>
+      <div class="actions">
+        <button id="btn-run" class="btn btn-primary" disabled>Run copilot on all affected passengers</button>
+      </div>
+      <p id="run-status" class="status"></p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ impact -->
+  <section class="panel" id="panel-impact">
+    <div class="panel-head">
+      <h2><span class="step">2</span> Impact</h2>
+      <span class="hint">ordered by priority score &mdash; duty of care outranks loyalty</span>
+    </div>
+    <div class="panel-body">
+      <div id="impact-totals" class="totals"></div>
+      <div id="impact-table" class="tablewrap"></div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------- plan -->
+  <section class="panel wide" id="panel-plan">
+    <div class="panel-head">
+      <h2><span class="step">3</span> Recovery plan</h2>
+      <span class="hint" id="plan-subject"></span>
+    </div>
+    <div class="panel-body">
+      <div id="plan-empty" class="empty">Run the copilot, then choose a passenger above.</div>
+      <div id="plan-detail" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- governance -->
+  <section class="panel wide" id="panel-governance">
+    <div class="panel-head">
+      <h2><span class="step">4</span> Governance</h2>
+      <span class="hint">nothing is actionable until a human approves it</span>
+    </div>
+    <div class="panel-body">
+      <div id="governance-empty" class="empty">No plan selected.</div>
+      <div id="governance-detail" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------- audit -->
+  <section class="panel wide" id="panel-audit">
+    <div class="panel-head">
+      <h2><span class="step">5</span> Audit trail</h2>
+      <div class="head-actions">
+        <span id="chain-badge" class="badge badge-muted">chain &mdash;</span>
+        <button id="btn-verify" class="btn btn-ghost">Verify chain</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p class="hint block">
+        Every node emits exactly one event, written by the graph runtime rather
+        than by the nodes &mdash; so a node cannot forget to log. Each event hashes
+        its predecessor, so editing <code>audit.log.jsonl</code> breaks verification
+        at the altered sequence.
+      </p>
+      <div id="audit-table" class="tablewrap"></div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------- graph -->
+  <section class="panel wide" id="panel-graph">
+    <div class="panel-head">
+      <h2>Agent graph</h2>
+      <span class="hint">the path this run actually took is highlighted</span>
+    </div>
+    <div class="panel-body">
+      <div id="graph-view" class="graphview"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Synthetic data. Fictional carrier. EU261/DOT logic is an illustrative
+  simplification &mdash; <strong>not legal advice</strong>.</span>
+  <span id="foot-meta"></span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

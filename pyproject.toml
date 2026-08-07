@@ -1,0 +1,22 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q -m 'not live'"
+markers = [
+    "live: hits the real Anthropic API; needs ANTHROPIC_API_KEY. Excluded by default so CI needs no secrets. Run with: pytest -m live",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "B008",   # FastAPI Depends()/Query() in argument defaults is idiomatic
+    # `class X(str, Enum)` rather than `StrEnum`: kept deliberately so the
+    # models serialise identically on any Python that runs the project, and
+    # so `.value` stays the single explicit way to reach the wire format.
+    "UP042",
+]

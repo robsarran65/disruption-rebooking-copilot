@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check .
+
+      # The live Anthropic tests are excluded by default (see pyproject
+      # addopts), so CI needs no secrets and no network.
+      - name: Test
+        run: pytest
+
+      - name: Smoke-test the server
+        run: |
+          python run.py &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/api/health && break || sleep 1
+          done
+          curl -sf http://127.0.0.1:8000/api/health | tee /dev/stderr | grep -q '"status":"ok"'
+          curl -sf http://127.0.0.1:8000/ > /dev/null
+          curl -sf -X POST http://127.0.0.1:8000/api/disruptions/DSR-001/plan \
+            -H 'Content-Type: application/json' \
+            -d '{"booking_id":"BKG-0001"}' | grep -q 'PENDING_APPROVAL'
+          curl -sf http://127.0.0.1:8000/api/audit/verify | grep -q '"valid":true'
+        env:
+          COPILOT_RELOAD: "0"
+          COPILOT_FORCE_OFFLINE: "1"
