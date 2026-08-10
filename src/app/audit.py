@@ -123,12 +123,31 @@ class AuditLog:
         # instead would drift - pydantic renders UTC as "…Z" while
         # datetime.isoformat() renders "…+00:00", which changes the hash.
         self._payloads: list[dict[str, Any]] = []
+        self._load_persisted()
+
+    def _load_persisted(self) -> None:
+        """Restore the JSONL history so a restarted process extends its chain."""
+        if self.path is None or not self.path.exists():
+            return
+
+        for line in self.path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                payload = json.loads(line)
+                event = AuditEvent(**payload)
+            except (json.JSONDecodeError, ValueError, TypeError):
+                # Verification reports malformed persisted content. Do not
+                # discard the valid prefix or overwrite the append-only file.
+                break
+            self._payloads.append(payload)
+            self._events.append(event)
 
     # ------------------------------------------------------------- writing
 
     @property
     def last_hash(self) -> str:
-        return self._events[-1].hash if self._events else GENESIS_HASH
+        return str(self._payloads[-1]["hash"]) if self._payloads else GENESIS_HASH
 
     def append(
         self,
@@ -155,7 +174,7 @@ class AuditLog:
 
         payload: dict[str, Any] = {
             "event_id": f"AUD-{uuid.uuid4().hex[:12]}",
-            "sequence": len(self._events) + 1,
+            "sequence": len(self._payloads) + 1,
             "timestamp": (timestamp or datetime.now(UTC)).isoformat(),
             "plan_id": plan_id,
             "disruption_id": disruption_id,

@@ -396,6 +396,20 @@ def test_sequences_are_contiguous_and_hashes_link(tmp_path):
     assert events[2].prev_hash == events[1].hash
 
 
+def test_reopened_log_continues_the_persisted_chain(tmp_path):
+    path = tmp_path / "a.jsonl"
+    original = AuditLog(path)
+    _write(original, 2)
+
+    reopened = AuditLog(path)
+    reopened.append(node="node_2", action="ok", actor="system:agent", plan_id="P1")
+
+    assert [event.sequence for event in reopened.entries()] == [1, 2, 3]
+    assert reopened.entries()[-1].prev_hash == original.entries()[-1].hash
+    assert reopened.verify().valid is True
+    assert reopened.verify_persisted().valid is True
+
+
 def test_editing_a_stored_event_is_detected_at_the_right_sequence(tmp_path):
     path = tmp_path / "a.jsonl"
     log = AuditLog(path)
