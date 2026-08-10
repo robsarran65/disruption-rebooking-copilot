@@ -38,7 +38,12 @@ async function api(path, options) {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   });
-  const body = await res.json().catch(() => null);
+  let body;
+  try {
+    body = await res.json();
+  } catch (e) {
+    throw new Error('Invalid JSON response from server');
+  }
   if (!res.ok) {
     const msg = body && body.error ? body.error.message : `HTTP ${res.status}`;
     throw new Error(msg);
@@ -88,10 +93,12 @@ async function boot() {
     select.addEventListener('change', () => selectDisruption(select.value));
     $('#btn-run').addEventListener('click', runCopilot);
     $('#btn-verify').addEventListener('click', verifyChain);
-    $('#btn-reset').addEventListener('click', resetDemo);
+    $('#btn-reset').addEventListener('click', () => resetDemo());
 
     renderGraph([]);
-    await selectDisruption(disruptions[0].disruption_id);
+    if (disruptions && disruptions.length > 0) {
+      await selectDisruption(disruptions[0].disruption_id);
+    }
   } catch (err) {
     $('#run-status').textContent = 'Failed to load: ' + err.message;
   }
@@ -127,13 +134,15 @@ async function selectDisruption(id) {
 
   const opt = [...$('#disruption-select').options].find((o) => o.value === id);
   $('#disruption-select').value = id;
-  const d = JSON.parse(opt.dataset.payload);
+  if (!opt) return;
+  const d = JSON.parse(opt.dataset.payload || '{}');
 
   const box = $('#disruption-detail');
   box.innerHTML = '';
+  const flight = d.flight || {};
   const rows = [
-    ['Flight', `${d.flight.number} ${d.flight.origin}–${d.flight.destination} · ${d.flight.aircraft_type}`],
-    ['Type', `${d.type} · ${d.cause.replace(/_/g, ' ').toLowerCase()}`],
+    ['Flight', `${flight.number || 'N/A'} ${flight.origin || ''}–${flight.destination || ''} · ${flight.aircraft_type || ''}`],
+    ['Type', `${d.type || ''} · ${(d.cause || '').replace(/_/g, ' ').toLowerCase()}`],
     ['Liability', d.is_carrier_controllable
       ? 'carrier-controllable — cash compensation in scope'
       : 'extraordinary circumstances — duty of care only'],
@@ -147,13 +156,38 @@ async function selectDisruption(id) {
   });
   const sev = el('div', 'kv');
   sev.appendChild(el('b', null, 'Severity'));
-  const chip = el('span', 'chip ' + (d.severity === 'SEVERE' || d.severity === 'HIGH' ? 'chip-crit' : 'chip-need'), d.severity);
+  const severity = d.severity || 'UNKNOWN';
+  const chip = el('span', 'chip ' + (severity === 'SEVERE' || severity === 'HIGH' ? 'chip-crit' : 'chip-need'), severity);
   sev.appendChild(chip);
   box.appendChild(sev);
-  box.appendChild(el('div', 'desc', d.description));
+  box.appendChild(el('div', 'desc', d.description || ''));
 
   $('#btn-run').disabled = false;
   await loadImpact(id);
+}
+
+async function resetDemo() {
+  try {
+    // Clear current state
+    state.plans = {};
+    state.selected = null;
+    state.impact = null;
+    state.disruptionId = null;
+    
+    // Reset UI
+    $('#plan-detail').classList.add('hidden');
+    $('#plan-empty').classList.remove('hidden');
+    $('#plan-empty').textContent = 'Run the copilot to generate plans.';
+    $('#governance-detail').classList.add('hidden');
+    $('#governance-empty').classList.remove('hidden');
+    $('#run-status').textContent = '';
+    $('#plan-subject').textContent = '';
+    
+    // Reload the page to reset everything
+    window.location.reload();
+  } catch (err) {
+    $('#run-status').textContent = 'Reset failed: ' + err.message;
+  }
 }
 
 async function loadImpact(id) {
@@ -166,12 +200,13 @@ async function loadImpact(id) {
 function renderTotals(t) {
   const box = $('#impact-totals');
   box.innerHTML = '';
+  if (!t) return;
   const stats = [
-    [t.passengers_affected, 'passengers'],
-    [t.bookings_affected, 'PNRs'],
-    [t.misconnects, 'misconnects'],
-    [t.special_handling_pax, 'special handling'],
-    [fmtMoney(t.compensation_exposure_usd), 'exposure if unrecovered'],
+    [t.passengers_affected || 0, 'passengers'],
+    [t.bookings_affected || 0, 'PNRs'],
+    [t.misconnects || 0, 'misconnects'],
+    [t.special_handling_pax || 0, 'special handling'],
+    [fmtMoney(t.compensation_exposure_usd || 0), 'exposure if unrecovered'],
   ];
   stats.forEach(([n, l]) => {
     const s = el('div', 'stat');
@@ -184,6 +219,8 @@ function renderTotals(t) {
 function renderImpactTable(rows) {
   const wrap = $('#impact-table');
   wrap.innerHTML = '';
+  if (!rows || !rows.length) return;
+  
   const table = el('table');
   const thead = el('thead');
   const hr = el('tr');
@@ -194,31 +231,33 @@ function renderImpactTable(rows) {
 
   const tbody = el('tbody');
   rows.forEach((r) => {
+    if (!r) return;
     const tr = el('tr');
-    tr.dataset.booking = r.booking_id;
+    tr.dataset.booking = r.booking_id || '';
 
-    tr.appendChild(el('td', 'mono', r.priority_score.toFixed(1)));
-    tr.appendChild(el('td', 'mono', r.record_locator));
+    tr.appendChild(el('td', 'mono', (r.priority_score !== undefined ? r.priority_score.toFixed(1) : 'N/A')));
+    tr.appendChild(el('td', 'mono', r.record_locator || ''));
 
     const names = el('td');
-    r.passengers.forEach((p) => {
-      const line = el('div', null, p.name);
+    (r.passengers || []).forEach((p) => {
+      if (!p) return;
+      const line = el('div', null, p.name || 'Unknown');
       names.appendChild(line);
-      if (p.loyalty_tier !== 'NONE') {
-        names.appendChild(el('span', 'chip chip-tier', p.loyalty_tier));
+      if ((p.loyalty_tier || 'NONE') !== 'NONE') {
+        names.appendChild(el('span', 'chip chip-tier', p.loyalty_tier || ''));
       }
     });
     tr.appendChild(names);
 
-    tr.appendChild(el('td', 'mono', `${r.origin}–${r.final_destination}`));
-    tr.appendChild(el('td', null, r.cabin.replace('_', ' ').toLowerCase()));
+    tr.appendChild(el('td', 'mono', `${r.origin || ''}–${r.final_destination || ''}`));
+    tr.appendChild(el('td', null, (r.cabin || '').replace('_', ' ').toLowerCase()));
 
     const flags = el('td');
     if (r.missed_connection) flags.appendChild(el('span', 'chip chip-crit', 'misconnect'));
-    r.special_handling.forEach((n) =>
+    (r.special_handling || []).forEach((n) =>
       flags.appendChild(el('span', 'chip chip-need', n)));
-    if (r.party_size > 1) flags.appendChild(el('span', 'chip', `party of ${r.party_size}`));
-    if (r.entitlements.cash_compensation_usd > 0) {
+    if ((r.party_size || 0) > 1) flags.appendChild(el('span', 'chip', `party of ${r.party_size || 0}`));
+    if ((r.entitlements && r.entitlements.cash_compensation_usd) > 0) {
       flags.appendChild(el('span', 'chip', fmtMoney(r.entitlements.cash_compensation_usd)));
     }
     tr.appendChild(flags);
@@ -246,22 +285,31 @@ async function runCopilot() {
       method: 'POST',
       body: JSON.stringify({ limit: 25 }),
     });
-    out.plans.forEach((p) => { state.plans[p.booking_id] = p; });
+    
+    // Ensure out and out.plans are valid
+    if (!out || typeof out !== 'object') {
+      throw new Error('Invalid response format from server');
+    }
+    
+    (out.plans || []).forEach((p) => { 
+      if (p && p.booking_id) state.plans[p.booking_id] = p; 
+    });
 
-    const s = out.summary;
+    const s = out.summary || {};
     const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
     $('#run-status').textContent =
-      `${s.planned} plans in ${elapsed}s · ${s.escalated} auto-escalated ` +
-      `· ${s.unrecoverable} with no feasible option · ` +
-      `${fmtMoney(s.total_cost_usd)} total reaccommodation cost` +
+      `${s.planned || 0} plans in ${elapsed}s · ${s.escalated || 0} auto-escalated ` +
+      `· ${s.unrecoverable || 0} with no feasible option · ` +
+      `${fmtMoney(s.total_cost_usd || 0)} total reaccommodation cost` +
       (s.dropped_by_limit ? ` · ${s.dropped_by_limit} not planned (limit)` : '');
 
     updatePlanCells();
     await refreshAudit();
-    const first = out.plans[0];
+    const first = (out.plans || [])[0];
     if (first) selectBooking(first.booking_id);
   } catch (err) {
-    $('#run-status').textContent = 'Run failed: ' + err.message;
+    console.error('RunCopilot error:', err);
+    $('#run-status').textContent = 'Run failed: ' + (err.message || String(err));
   } finally {
     btn.disabled = false;
   }
@@ -307,7 +355,7 @@ function selectBooking(bookingId) {
   }
   renderPlan(plan);
   renderGovernance(plan);
-  renderGraph(plan.trace.map((t) => t.node));
+  renderGraph((plan.trace || []).map((t) => t.node));
 }
 
 /* ------------------------------------------------------------------ plan */
@@ -318,26 +366,26 @@ function renderPlan(plan) {
   box.classList.remove('hidden');
   box.innerHTML = '';
 
-  const a = plan.assessment;
+  const a = plan.assessment || {};
   $('#plan-subject').textContent =
-    `${plan.booking_id} · confidence ${plan.confidence.toFixed(2)} · ` +
-    `${plan.model_used}`;
+    `${plan.booking_id} · confidence ${(plan.confidence || 0).toFixed(2)} · ` +
+    `${plan.model_used || 'unknown'}`;
 
   if (a.situation_summary) box.appendChild(el('div', 'desc', a.situation_summary));
 
-  if (!plan.options.length) {
+  if (!plan.options || !plan.options.length) {
     const warn = el('div', 'escalations');
     warn.appendChild(el('h4', null, 'No feasible reaccommodation'));
     const ul = el('ul');
-    (plan.infeasible_options[0]?.infeasibility_reasons || ['No candidate routings found.'])
-      .forEach((r) => ul.appendChild(el('li', null, r)));
+    const reasons = (plan.infeasible_options && plan.infeasible_options[0]?.infeasibility_reasons) || ['No candidate routings found.'];
+    reasons.forEach((r) => ul.appendChild(el('li', null, r)));
     warn.appendChild(ul);
     box.appendChild(warn);
   }
 
-  plan.options.forEach((o) => box.appendChild(optionCard(o, o.option_id === plan.recommended_option_id)));
+  (plan.options || []).forEach((o) => box.appendChild(optionCard(o, o.option_id === plan.recommended_option_id)));
 
-  if (plan.infeasible_options.length) {
+  if (plan.infeasible_options && plan.infeasible_options.length) {
     const det = el('details', 'more');
     det.appendChild(el('summary', null,
       `${plan.infeasible_options.length} option(s) rejected by the feasibility gates — show why`));
@@ -351,11 +399,11 @@ function optionCard(o, isTop) {
 
   const head = el('div', 'option-head');
   head.appendChild(el('div', 'rank', o.feasible ? String(o.rank ?? '-') : '×'));
-  const route = o.segments.map((s) => `${s.origin}–${s.destination}`).join(' / ');
-  head.appendChild(el('div', 'route', route));
-  head.appendChild(el('span', 'chip', o.strategy.replace(/_/g, ' ').toLowerCase()));
+  const route = (o.segments || []).map((s) => `${s.origin || ''}–${s.destination || ''}`).join(' / ');
+  head.appendChild(el('div', 'route', route || 'N/A'));
+  head.appendChild(el('span', 'chip', (o.strategy || '').replace(/_/g, ' ').toLowerCase()));
   if (o.feasible) {
-    const score = el('div', 'score', o.score.toFixed(1));
+    const score = el('div', 'score', (o.score || 0).toFixed(1));
     head.appendChild(score);
   } else {
     head.appendChild(el('div', 'score', '—'));
@@ -368,12 +416,12 @@ function optionCard(o, isTop) {
   const chips = [
     ['dep ' + fmtTime(o.first_departure), ''],
     ['arr ' + fmtTime(o.final_arrival), ''],
-    ['+' + fmtDelay(o.delay_vs_original_minutes) + ' late', o.delay_vs_original_minutes > 360 ? 'chip-crit' : ''],
-    [o.cabin.replace('_', ' ').toLowerCase(), o.cabin_delta < 0 ? 'chip-need' : (o.cabin_delta > 0 ? 'chip-tier' : '')],
-    [o.connections === 0 ? 'nonstop' : `${o.connections} stop`, ''],
-    [`${o.seats_confirmed} seat${o.seats_confirmed === 1 ? '' : 's'}`, o.seats_short > 0 ? 'chip-crit' : 'chip-ok'],
-    [fmtMoney(o.estimated_cost_usd) + ' cost', ''],
-    [fmtMoney(o.compensation_exposure_usd) + ' exposure', o.compensation_exposure_usd > 0 ? 'chip-need' : ''],
+    ['+' + fmtDelay(o.delay_vs_original_minutes || 0) + ' late', (o.delay_vs_original_minutes || 0) > 360 ? 'chip-crit' : ''],
+    [(o.cabin || '').replace('_', ' ').toLowerCase(), (o.cabin_delta || 0) < 0 ? 'chip-need' : ((o.cabin_delta || 0) > 0 ? 'chip-tier' : '')],
+    [o.connections === 0 ? 'nonstop' : `${o.connections || 0} stop`, ''],
+    [`${o.seats_confirmed || 0} seat${(o.seats_confirmed || 0) === 1 ? '' : 's'}`, (o.seats_short || 0) > 0 ? 'chip-crit' : 'chip-ok'],
+    [fmtMoney(o.estimated_cost_usd || 0) + ' cost', ''],
+    [fmtMoney(o.compensation_exposure_usd || 0) + ' exposure', (o.compensation_exposure_usd || 0) > 0 ? 'chip-need' : ''],
   ];
   chips.forEach(([label, cls]) => facts.appendChild(el('span', 'chip ' + cls, label)));
   body.appendChild(facts);
@@ -390,11 +438,11 @@ function optionCard(o, isTop) {
      which sum to score/100 - so the bar literally is the score. */
   const bar = el('div', 'bar');
   const legend = el('div', 'legend');
-  Object.entries(o.weighted_contributions).forEach(([key, value]) => {
+  Object.entries(o.weighted_contributions || {}).forEach(([key, value]) => {
     const seg = el('span');
     seg.style.width = (value * 100) + '%';
     seg.style.background = FACTOR_COLOR[key] || '#888';
-    seg.title = `${key}: ${(value * 100).toFixed(1)} of ${o.score.toFixed(1)} pts`;
+    seg.title = `${key}: ${(value * 100).toFixed(1)} of ${(o.score || 0).toFixed(1)} pts`;
     bar.appendChild(seg);
 
     const item = el('span', null);
@@ -405,21 +453,21 @@ function optionCard(o, isTop) {
     legend.appendChild(item);
   });
   const gap = el('span');
-  gap.style.width = (100 - o.score) + '%';
+  gap.style.width = (100 - (o.score || 0)) + '%';
   gap.style.background = 'transparent';
   bar.appendChild(gap);
   body.appendChild(bar);
   body.appendChild(legend);
 
   const ul = el('ul', 'rationale');
-  o.rationale.forEach((line) => ul.appendChild(el('li', null, line)));
+  (o.rationale || []).forEach((line) => ul.appendChild(el('li', null, line)));
   body.appendChild(ul);
 
-  if (o.risks.length) {
+  if (o.risks && o.risks.length) {
     const det = el('details', 'more');
-    det.appendChild(el('summary', null, `${o.risks.length} risk note(s)`));
+    det.appendChild(el('summary', null, `${(o.risks || []).length} risk note(s)`));
     const rl = el('ul', 'rationale');
-    o.risks.forEach((r) => rl.appendChild(el('li', null, r)));
+    (o.risks || []).forEach((r) => rl.appendChild(el('li', null, r)));
     det.appendChild(rl);
     body.appendChild(det);
   }
@@ -437,20 +485,20 @@ function renderGovernance(plan) {
   box.innerHTML = '';
 
   /* messages */
-  if (plan.messages.length) {
+  if (plan.messages && plan.messages.length) {
     const tabs = el('div', 'tabs');
     const holder = el('div');
-    const channels = plan.messages.map((m) => m.channel);
-    const active = state.channel && channels.includes(state.channel) ? state.channel : channels[0];
+    const channels = (plan.messages || []).map((m) => m.channel);
+    const active = state.channel && channels.includes(state.channel) ? state.channel : (channels.length > 0 ? channels[0] : null);
 
-    plan.messages.forEach((m) => {
+    (plan.messages || []).forEach((m) => {
       const tab = el('div', 'tab' + (m.channel === active ? ' active' : ''), m.channel);
       tab.addEventListener('click', () => { state.channel = m.channel; renderGovernance(plan); });
       tabs.appendChild(tab);
     });
     box.appendChild(tabs);
 
-    const msg = plan.messages.find((m) => m.channel === active);
+    const msg = (plan.messages || []).find((m) => m.channel === active);
     const card = el('div', 'message');
     if (msg.subject) card.appendChild(el('div', 'subject', msg.subject));
     card.appendChild(el('div', 'body', msg.body));
@@ -469,25 +517,25 @@ function renderGovernance(plan) {
   head.appendChild(el('span', 'chip ' + (
     g.risk_level === 'HIGH' ? 'chip-crit' : g.risk_level === 'MEDIUM' ? 'chip-need' : 'chip-ok'
   ), 'risk ' + g.risk_level));
-  head.appendChild(el('span', 'chip', `confidence ${g.confidence.toFixed(2)}`));
-  head.appendChild(el('span', 'chip', `policy ${g.policy_version}`));
+  head.appendChild(el('span', 'chip', `confidence ${(g.confidence || 0).toFixed(2)}`));
+  head.appendChild(el('span', 'chip', `policy ${g.policy_version || 'unknown'}`));
   head.appendChild(statusChip(plan));
   box.appendChild(head);
 
   const checks = el('div', 'checks');
   const seen = new Set();
-  g.checks.forEach((c) => {
+  (g.checks || []).forEach((c) => {
     const key = c.name + '|' + c.passed + '|' + c.detail;
     if (seen.has(key)) return;
     seen.add(key);
     const row = el('div', 'check' + (c.passed ? '' : (c.severity === 'BLOCK' ? ' fail-block' : ' fail-warn')));
     row.appendChild(el('span', 'name', (c.passed ? '✓ ' : '✗ ') + c.name));
-    row.appendChild(el('span', 'detail', c.detail + (c.evidence.length ? ' — ' + c.evidence.join('; ') : '')));
+    row.appendChild(el('span', 'detail', c.detail + ((c.evidence || []).length ? ' — ' + (c.evidence || []).join('; ') : '')));
     checks.appendChild(row);
   });
   box.appendChild(checks);
 
-  if (g.escalation_reasons.length) {
+  if (g && g.escalation_reasons && g.escalation_reasons.length) {
     const esc = el('div', 'escalations');
     esc.appendChild(el('h4', null, 'Auto-escalated to a senior approver'));
     const ul = el('ul');
@@ -639,8 +687,8 @@ async function verifyChain() {
 function renderGraph(visited) {
   const box = $('#graph-view');
   box.innerHTML = '';
-  const seen = new Set(visited);
-  const order = state.graph ? state.graph.nodes : [];
+  const seen = new Set(visited || []);
+  const order = (state.graph && state.graph.nodes) || [];
   order.forEach((name, i) => {
     const node = el('div', 'gnode' + (seen.has(name) ? ' visited' : '') +
       (LLM_NODES.has(name) ? ' llm' : ''), name);

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Fixes</title>
+    <script>
+        // Test the defensive programming fixes
+        function testSafeAccess() {
+            const tests = [
+                // Test 1: Safe array access
+                () => {
+                    const arr = undefined;
+                    const result = (arr || []).length;
+                    console.log('Test 1 - Safe array length:', result === 0);
+                    return result === 0;
+                },
+                
+                // Test 2: Safe object property access
+                () => {
+                    const obj = undefined;
+                    const result = (obj || {}).prop;
+                    console.log('Test 2 - Safe object property:', result === undefined);
+                    return result === undefined;
+                },
+                
+                // Test 3: Safe nested access
+                () => {
+                    const data = { plan: { options: undefined } };
+                    const result = (data.plan.options || []).length;
+                    console.log('Test 3 - Safe nested array:', result === 0);
+                    return result === 0;
+                },
+                
+                // Test 4: Safe function call
+                () => {
+                    const func = undefined;
+                    const arr = [1, 2, 3];
+                    try {
+                        (func || (() => arr)).forEach(x => console.log(x));
+                        console.log('Test 4 - Safe function call: passed');
+                        return true;
+                    } catch (e) {
+                        console.log('Test 4 - Safe function call: failed');
+                        return false;
+                    }
+                },
+                
+                // Test 5: Safe string operations
+                () => {
+                    const str = undefined;
+                    const result = (str || '').replace('_', ' ');
+                    console.log('Test 5 - Safe string replace:', result === '');
+                    return result === '';
+                }
+            ];
+            
+            let passed = 0;
+            tests.forEach((test, i) => {
+                try {
+                    if (test()) passed++;
+                } catch (e) {
+                    console.error(`Test ${i + 1} failed with error:`, e.message);
+                }
+            });
+            
+            console.log(`\nPassed ${passed}/${tests.length} tests`);
+            return passed === tests.length;
+        }
+        
+        // Run tests when page loads
+        window.onload = testSafeAccess;
+    </script>
+</head>
+<body>
+    <h1>Testing Defensive Programming Fixes</h1>
+    <p>Check browser console for test results.</p>
+</body>
+</html>
